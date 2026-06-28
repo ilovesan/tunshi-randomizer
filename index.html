@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>吞噬游玩结果一键生成器</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{background:#1a1a1a;color:#eee;padding:30px;font-family:微软雅黑;}
+        .main{max-width:650px;margin:0 auto;}
+        h1{text-align:center;color:#ff6b6b;margin-bottom:25px;font-size:22px;}
+        .genBtn{
+            width:100%;
+            padding:14px;
+            background:#e53e3e;
+            border:none;
+            color:#fff;
+            font-size:17px;
+            border-radius:10px;
+            cursor:pointer;
+            margin-bottom:25px;
+        }
+        .resultBox{background:#272727;padding:20px;border-radius:10px;}
+        .line{padding:10px 0;border-bottom:1px solid #383838;line-height:1.8;}
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h1>吞噬游玩随机配置生成器</h1>
+        <button class="genBtn" onclick="makeData()">一键生成6组游玩结果</button>
+        <div class="resultBox" id="showBox"></div>
+    </div>
+
+<script>
+// 1.地点
+let area = ["农舍","精神病院","小镇","居酒屋","屠宰场","庄园","嘉年华"];
+// 2.难度
+let diff = ["简单","普通","困难","梦魇"];
+// 3.碰撞
+let crash = ["碰撞","不碰撞"];
+// 4.语音
+let voice = ["接近语音","非接近语音"];
+// 5.天赋1
+let talent1 = ["无天赋1","急救先锋","攀爬行者","肾上腺素","后勤健将","急速","耐心","快工","无中生有","战地医生","领袖勋章","急行者","环保主义者","压力山大","超载模式","闪避达人"];
+// 6.天赋2
+let talent2 = ["无天赋2","钥匙守护者","千里眼","军需官","灵感","团队协作","退后","高超的洞悉力","抵抗","杀虫剂","完全充能","余震","已驯服","鹰眼捕手"];
+
+// 随机抽取
+function getRan(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function makeData(){
+    let html = "";
+    for(let i=1;i<=6;i++){
+        let a = getRan(area);
+        let d = getRan(diff);
+        let c = getRan(crash);
+        let v = getRan(voice);
+        let t1 = getRan(talent1);
+        let t2 = getRan(talent2);
+        html += `<div class="line">第${i}组：${a}｜${d}｜${c}｜${v}｜${t1}｜${t2}</div>`;
+    }
+    document.getElementById("showBox").innerHTML = html;
+}
+</script>
+</body>
+</html>
